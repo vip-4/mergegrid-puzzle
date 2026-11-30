@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <!-- ============ Core metadata ============ -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MergeGrid — 清爽的 2048 风格数字合并益智游戏</title>
+  <meta name="description" content="MergeGrid 是一款免费、无广告的 2048 风格数字合并益智游戏。滑动合并相同数字，冲击 2048。支持键盘与触摸操作，无障碍友好，秒级加载，可直接在浏览器中游玩。">
+  <meta name="keywords" content="2048,数字合并游戏,益智游戏,街机游戏,merge game,浏览器游戏,免费小游戏,2048攻略,无障碍游戏,静态网页游戏">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow">
+  <meta name="bingbot" content="index, follow">
+  <meta name="author" content="MergeGrid Team">
+  <meta name="generator" content="MergeGrid Design System">
+  <link rel="canonical" href="https://vip-4.github.io/mergegrid-puzzle/">
+
+  <!-- ============ Theme / PWA ============ -->
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- ============ Open Graph ============ -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MergeGrid">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://vip-4.github.io/mergegrid-puzzle/">
+  <meta property="og:title" content="MergeGrid — 清爽的 2048 风格数字合并益智游戏">
+  <meta property="og:description" content="滑动、合并、冲击 2048。一款免费无广告、无障碍友好、秒级加载的浏览器益智游戏。">
+  <meta property="og:image" content="https://vip-4.github.io/mergegrid-puzzle/assets/og-image.png">
+  <meta property="og:image:secure_url" content="https://vip-4.github.io/mergegrid-puzzle/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MergeGrid 游戏界面：紫色渐变标题与 4×4 数字合并棋盘">
+
+  <!-- ============ Twitter Card ============ -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@mergegrid">
+  <meta name="twitter:creator" content="@mergegrid">
+  <meta name="twitter:title" content="MergeGrid — 清爽的 2048 风格数字合并益智游戏">
+  <meta name="twitter:description" content="滑动、合并、冲击 2048。免费、无广告、无障碍友好的浏览器益智游戏。">
+  <meta name="twitter:image" content="https://vip-4.github.io/mergegrid-puzzle/assets/og-image.png">
+  <meta name="twitter:image:alt" content="MergeGrid 游戏界面预览">
+
+  <!-- ============ Performance: preconnect + font loading ============ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/game.css">
+
+  <!-- ============ Theme init (prevents flash of wrong theme) ============ -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mergegrid-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- ============ Structured data: WebSite + Organization ============ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://vip-4.github.io/mergegrid-puzzle/#organization",
+        "name": "MergeGrid",
+        "url": "https://vip-4.github.io/mergegrid-puzzle/",
+        "description": "专注于轻量、无障碍网页益智游戏的开源项目团队。",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://vip-4.github.io/mergegrid-puzzle/assets/icon-192.png"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://vip-4.github.io/mergegrid-puzzle/#website",
+        "url": "https://vip-4.github.io/mergegrid-puzzle/",
+        "name": "MergeGrid",
+        "description": "免费、无广告的 2048 风格数字合并益智游戏。",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://vip-4.github.io/mergegrid-puzzle/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://vip-4.github.io/mergegrid-puzzle/?s={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://vip-4.github.io/mergegrid-puzzle/#webapp",
+        "name": "MergeGrid",
+        "alternateName": ["MergeGrid 2048", "MergeGrid 数字合并"],
+        "url": "https://vip-4.github.io/mergegrid-puzzle/",
+        "applicationCategory": "GameApplication",
+        "genre": ["Puzzle", "Arcade"],
+        "operatingSystem": "Any (modern web browser)",
+        "browserRequirements": "需要支持 ES2020 的现代浏览器",
+        "description": "在 4×4 棋盘上滑动合并相同数字，达成 2048。支持键盘方向键、WASD 与触摸滑动，无需安装，打开即玩。",
+        "image": "https://vip-4.github.io/mergegrid-puzzle/assets/og-image.png",
+        "screenshot": "https://vip-4.github.io/mergegrid-puzzle/assets/og-image.png",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CNY"
+        },
+        "featureList": [
+          "2048 风格数字合并玩法",
+          "键盘方向键与 WASD 操作",
+          "触摸滑动操作",
+          "屏幕方向键无障碍替代方案",
+          "最高分本地存储",
+          "明暗双主题",
+          "减少动态效果支持"
+        ],
+        "publisher": { "@id": "https://vip-4.github.io/mergegrid-puzzle/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://vip-4.github.io/mergegrid-puzzle/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://vip-4.github.io/mergegrid-puzzle/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- ============ Structured data: FAQ (GEO — extractable Q&A) ============ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "MergeGrid 是什么游戏？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "MergeGrid 是一款 2048 风格的数字合并益智游戏。玩家在 4×4 棋盘上滑动方块，两个相同数字相撞时会合并为它们的和，目标是合成 2048。游戏免费、无广告，直接在浏览器中运行，无需下载安装。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "MergeGrid 怎么玩？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "使用键盘方向键或 WASD 移动所有方块，也可以在触屏设备上滑动棋盘。每次移动后会在空格随机生成一个新的 2 或 4。相同数字相遇会合并并累加分数。棋盘填满且无法移动时游戏结束。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "MergeGrid 支持键盘和辅助技术吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "支持。游戏提供方向键与 WASD 键盘操作、屏幕方向键按钮、aria-live 状态播报、清晰可见的焦点样式、44px 最小点击目标，并遵循 prefers-reduced-motion 减少动画，符合 WCAG 2.1 AA 的关键要求。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "MergeGrid 会保存我的游戏进度吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "游戏仅在你的浏览器本地保存最高分（通过 localStorage），不收集任何个人信息，也不需要注册账号。清除浏览器数据会重置最高分。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "MergeGrid 是否免费、有没有广告？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "是的。MergeGrid 完全免费、无广告、无内购，也不包含任何博彩或真实货币交易功能，适合各年龄段的玩家进行纯粹的益智娱乐。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="MergeGrid 首页">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </span>
+        <span>MergeGrid</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#game">开始游戏</a>
+        <a href="#how-to-play">玩法说明</a>
+        <a href="#features">特性</a>
+        <a href="design-system.html">设计系统</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+        <a class="btn btn--primary btn--sm" href="#game">立即游玩</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div>
+          <span class="eyebrow">开源 · 无障碍 · 即开即玩</span>
+          <h1 id="hero-title">在方格里，<br><span class="gradient-text">找到节奏。</span></h1>
+          <p class="hero__lead">
+            MergeGrid 是一款清爽的 2048 风格数字合并益智游戏。滑动方块、合并相同数字、冲击 2048——没有广告，没有干扰，只有纯粹的思考乐趣。
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#game">
+              开始游戏
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--secondary btn--lg" href="design-system.html">查看设计系统</a>
+          </div>
+          <div class="hero__meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              完全免费、无广告
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              键盘 / 触屏双支持
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              WCAG 2.1 AA 导向
+            </span>
+          </div>
+        </div>
+
+        <!-- Mini illustrative board (decorative, hidden from AT) -->
+        <div aria-hidden="true">
+          <div class="game-panel" style="max-width:420px">
+            <div class="scoreboard">
+              <div class="score-box"><span class="score-box__label">分数</span><span class="score-box__value">2048</span></div>
+              <div class="score-box"><span class="score-box__label">最高</span><span class="score-box__value">4096</span></div>
+            </div>
+            <div class="board" style="--board-gap:10px">
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="tile-layer">
+                <div class="tile tile-2" style="--row:0;--col:0">2</div>
+                <div class="tile tile-4" style="--row:0;--col:2">4</div>
+                <div class="tile tile-8" style="--row:1;--col:1">8</div>
+                <div class="tile tile-64" style="--row:1;--col:3">64</div>
+                <div class="tile tile-256" style="--row:2;--col:0">256</div>
+                <div class="tile tile-128" style="--row:2;--col:2">128</div>
+                <div class="tile tile-1024" style="--row:3;--col:1">1024</div>
+                <div class="tile tile-2048" style="--row:3;--col:3">2048</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Game ============ -->
+    <section class="section" id="game" aria-labelledby="game-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">立即体验</span>
+          <h2 id="game-title">打开就能玩</h2>
+          <p>使用方向键、WASD 或触摸滑动来移动方块。相同数字合并，目标是合成 2048。</p>
+        </div>
+
+        <div class="game-shell">
+          <div class="game-panel">
+            <div class="scoreboard">
+              <div class="score-box">
+                <span class="score-box__label">分数</span>
+                <output class="score-box__value" id="score" aria-live="off">0</output>
+              </div>
+              <div class="score-box">
+                <span class="score-box__label">最高分</span>
+                <output class="score-box__value" id="best-score" aria-live="off">0</output>
+              </div>
+              <div class="game-toolbar">
+                <button class="btn btn--primary" id="new-game" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  新游戏
+                </button>
+              </div>
+            </div>
+
+            <div class="board-wrap">
+              <div class="board" id="board" role="group" aria-label="MergeGrid 4 乘 4 数字合并棋盘，使用方向键或滑动操作">
+                <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+                <div class="tile-layer" id="tile-layer"></div>
+              </div>
+
+              <div class="game-overlay" id="game-overlay" hidden>
+                <div class="game-overlay__inner">
+                  <h3 id="overlay-title">游戏结束</h3>
+                  <p id="overlay-text">棋盘已满，没有可移动的方块了。</p>
+                  <button class="btn btn--primary btn--lg" id="overlay-restart" type="button">再来一局</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screen-reader announcements -->
+            <p class="visually-hidden" id="game-status" role="status" aria-live="polite" aria-atomic="true"></p>
+            <p class="visually-hidden" id="board-description" aria-live="off"></p>
+          </div>
+
+          <aside class="game-side" aria-label="游戏操作说明">
+            <div class="game-side__card">
+              <h3>如何操作</h3>
+              <p>电脑端使用键盘方向键或 WASD；手机端在棋盘上滑动；也可以使用下方的屏幕方向键按钮。</p>
+              <div class="key-hints" aria-hidden="true">
+                <kbd class="key">↑</kbd><kbd class="key">↓</kbd><kbd class="key">←</kbd><kbd class="key">→</kbd>
+                <span style="color:var(--text-subtle);font-size:var(--font-size-xs);align-self:center">或</span>
+                <kbd class="key">W</kbd><kbd class="key">A</kbd><kbd class="key">S</kbd><kbd class="key">D</kbd>
+              </div>
+              <div class="dpad" role="group" aria-label="屏幕方向键">
+                <button class="dpad__up" type="button" data-dir="up" aria-label="向上移动">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+                </button>
+                <button class="dpad__left" type="button" data-dir="left" aria-label="向左移动">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                </button>
+                <button class="dpad__down" type="button" data-dir="down" aria-label="向下移动">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <button class="dpad__right" type="button" data-dir="right" aria-label="向右移动">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="game-side__card">
+              <h3>计分规则</h3>
+              <p>每次合并得到的值等于新方块的数字。例如合并两个 8 会得到 16 分。最高分会保存在本地浏览器中。</p>
+            </div>
+
+            <div class="callout">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <p>游戏不使用任何博彩或真实货币机制。点击 <a href="#faq">常见问题</a> 了解更多。</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ How to play (GEO-friendly structured content) ============ -->
+    <section class="section" id="how-to-play" aria-labelledby="how-title" style="background:var(--bg-subtle)">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">玩法指南</span>
+          <h2 id="how-title">三步学会 MergeGrid</h2>
+          <p>MergeGrid 的规则简洁明了：移动、合并、再移动。下面是完整的新手指南。</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div>
+              <h3>移动所有方块</h3>
+              <p>按一次方向键，棋盘上的所有方块会沿该方向滑到边缘。你也可以用 WASD、屏幕方向键按钮，或在触屏上滑动棋盘。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>合并相同数字</h3>
+              <p>当两个相同数字的方块相撞时，它们会合并成一个数值加倍的方块。每次有效移动后，空格中会随机出现一个新的 2 或 4。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>冲击 2048 并刷新纪录</h3>
+              <p>不断合并来提升分数，目标是合成 2048。当棋盘被填满且没有任何方块可以移动时游戏结束。你的最高分会保存在本地。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Features ============ -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">为什么选择 MergeGrid</span>
+          <h2 id="features-title">为每个人设计的益智游戏</h2>
+          <p>从设计系统到部署配置，每一个细节都围绕速度、可用性与可访问性展开。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 9.2 8 10 4.6-.8 8-5 8-10V6l-8-4z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>无障碍优先</h3>
+            <p>44px 点击目标、清晰焦点环、aria-live 播报、键盘与屏幕方向键操作，并尊重系统的减少动态效果设置。</p>
+          </article>
+          <article class="card">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+            <h3>秒级加载</h3>
+            <p>纯静态资源、无框架运行时、约 30KB 的 CSS 与 JS。无需后端，适合 Cloudflare Pages、Netlify 与 Vercel。</p>
+          </article>
+          <article class="card">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+            <h3>设计系统驱动</h3>
+            <p>所有界面都消费语义化设计令牌。换主题只需覆盖一组变量，组件无需改动。</p>
+          </article>
+          <article class="card">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+            <h3>SEO / GEO 友好</h3>
+            <p>语义化 HTML、完整 meta 标签、JSON-LD 结构化数据与清晰的问答内容，便于搜索引擎与生成式引擎理解和引用。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Sources ============ -->
+    <section class="section" id="sources" aria-labelledby="sources-title" style="background:var(--bg-subtle)">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">灵感与来源</span>
+          <h2 id="sources-title">站在开源社区的 shoulders 上</h2>
+          <p>MergeGrid 的玩法参考了开源益智游戏社区的经典作品。我们从以下渠道筛选与学习：</p>
+        </div>
+        <div class="source-list">
+          <div class="source-item"><span class="source-item__dot"></span><div><strong>GitHub Topics · open-source-games</strong><span>github.com/topics/open-source-games — 发现可复用的开源游戏项目。</span></div></div>
+          <div class="source-item"><span class="source-item__dot"></span><div><strong>itch.io · open-source 标签</strong><span>按 open-source 标签筛选独立游戏，学习轻量玩法设计。</span></div></div>
+          <div class="source-item"><span class="source-item__dot"></span><div><strong>GitHub Trending（每日）</strong><span>跟踪每日热门项目，关注新颖的交互与实现思路。</span></div></div>
+          <div class="source-item"><span class="source-item__dot"></span><div><strong>Ludum Dare Game Jam</strong><span>github.com/orgs/LudumDare/repositories — 从 48 小时作品集中汲取创意。</span></div></div>
+          <div class="source-item"><span class="source-item__dot"></span><div><strong>Simple Game Tutorials</strong><span>simplegametutorials.github.io — 参考清晰的游戏实现教学。</span></div></div>
+          <div class="source-item"><span class="source-item__dot"></span><div><strong>itch.io API</strong><span>用于检索开源标签下的作品元数据（凭据不写入仓库）。</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">常见问题</span>
+          <h2 id="faq-title">关于 MergeGrid，你可能想知道</h2>
+          <p>以下答案同时写入了页面的结构化数据，方便搜索引擎与 AI 助手提取和引用。</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>MergeGrid 是什么游戏？</summary>
+            <p>MergeGrid 是一款 2048 风格的数字合并益智游戏。玩家在 4×4 棋盘上滑动方块，两个相同数字相撞时会合并为它们的和，目标是合成 2048。游戏免费、无广告，直接在浏览器中运行，无需下载安装。</p>
+          </details>
+          <details>
+            <summary>MergeGrid 怎么玩？</summary>
+            <p>使用键盘方向键或 WASD 移动所有方块，也可以在触屏设备上滑动棋盘。每次移动后会在空格随机生成一个新的 2 或 4。相同数字相遇会合并并累加分数。棋盘填满且无法移动时游戏结束。</p>
+          </details>
+          <details>
+            <summary>MergeGrid 支持键盘和辅助技术吗？</summary>
+            <p>支持。游戏提供方向键与 WASD 键盘操作、屏幕方向键按钮、aria-live 状态播报、清晰可见的焦点样式、44px 最小点击目标，并遵循 prefers-reduced-motion 减少动画，符合 WCAG 2.1 AA 的关键要求。</p>
+          </details>
+          <details>
+            <summary>MergeGrid 会保存我的游戏进度吗？</summary>
+            <p>游戏仅在你的浏览器本地保存最高分（通过 localStorage），不收集任何个人信息，也不需要注册账号。清除浏览器数据会重置最高分。</p>
+          </details>
+          <details>
+            <summary>MergeGrid 是否免费、有没有广告？</summary>
+            <p>是的。MergeGrid 完全免费、无广告、无内购，也不包含任何博彩或真实货币交易功能，适合各年龄段的玩家进行纯粹的益智娱乐。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Design system CTA ============ -->
+    <section class="section" aria-labelledby="ds-title" style="background:var(--bg-subtle)">
+      <div class="container">
+        <div class="card card--raised" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-6)">
+          <div>
+            <span class="eyebrow">设计系统</span>
+            <h2 id="ds-title" style="margin-bottom:var(--space-2)">一套令牌，驱动整个产品</h2>
+            <p class="text-muted">查看完整的色彩、排版、组件与可访问性规范。</p>
+          </div>
+          <a class="btn btn--primary btn--lg" href="design-system.html">阅读设计系统</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span id="year">2026</span> MergeGrid. 开源、免费、无广告的益智游戏。</p>
+      <nav aria-label="页脚导航">
+        <a href="#game">游戏</a>
+        <a href="#how-to-play">玩法</a>
+        <a href="design-system.html">设计系统</a>
+        <a href="#faq">常见问题</a>
+        <a href="sitemap.xml">站点地图</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/game.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
