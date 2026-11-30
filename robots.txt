@@ -1,0 +1,8 @@
+# MergeGrid — robots.txt
+# Allow all crawlers to index the game and design system documentation.
+
+User-agent: *
+Allow: /
+
+# Sitemap location (replace the example.com domain on deployment)
+Sitemap: https://vip-4.github.io/mergegrid-puzzle/sitemap.xml
